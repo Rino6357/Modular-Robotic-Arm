@@ -68,6 +68,18 @@ Messages use standard 11-bit CAN IDs packed as `CAN_ID = type * 8 + node` (`node
 
 For coordinated 6-axis motion, the host pre-loads each joint with a `MOVE` command flagged `WAIT_SYNC`, waits for each board to report `ARMED`, and broadcasts a single `SYNC` frame so every axis starts moving in lockstep.
 
+### Building the Firmware
+
+Requires the [Raspberry Pi Pico SDK](https://github.com/raspberrypi/pico-sdk) (`PICO_SDK_PATH` set), CMake, and `arm-none-eabi-gcc`:
+
+```bash
+cd firmware
+cmake -B build -DNODE_ID=1
+cmake --build build
+```
+
+This builds both `build/node.uf2` (for joint `NODE_ID=1..6`) and `build/host.uf2` (USB-serial ↔ CAN bus host controller) using the custom `robot_arm_node` board configuration (16 MB QSPI flash, USB stdio enabled, no LED conflict on `GP25`). Hold `BOOTSEL` while connecting Micro-USB and drop the `.uf2` onto the `RPI-RP2` drive.
+
 ---
 
 ## Repository Structure
@@ -75,8 +87,17 @@ For coordinated 6-axis motion, the host pre-loads each joint with a `MOVE` comma
 ```
 Modular-Robotic-Arm/
 ├── firmware/
+│   ├── CMakeLists.txt                  # Pico SDK build for node.uf2 & host.uf2
+│   ├── pico_sdk_import.cmake           # Standard Pico SDK CMake loader
+│   ├── boards/
+│   │   └── robot_arm_node.h            # Custom Rev 1 PCB board header (16 MB flash)
 │   ├── can_protocol.h                  # Shared 11-bit CAN ID & packet definitions
-│   └── node.c                          # RP2040 dual-PIO joint controller firmware
+│   ├── can_bus.h / can_bus.c           # PIO0 can2040 wrapper & ISR-safe RX queue
+│   ├── stepper.pio                     # PIO1 35-cycle STEP pulse generator
+│   ├── as5600.h / as5600.c             # I2C driver for coaxial AS5600 encoder
+│   ├── node.c                          # RP2040 dual-PIO joint controller firmware
+│   ├── host.c                          # USB-serial to CAN host CLI controller
+│   └── third_party/can2040/            # Software CAN 2.0B controller for RP2040 PIO
 ├── hardware/
 │   ├── Robot_Arm.pdf                   # Full Altium schematic & PCB fabrication sheet
 │   ├── fabrication/

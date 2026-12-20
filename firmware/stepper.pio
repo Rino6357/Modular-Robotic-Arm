@@ -1,0 +1,35 @@
+; stepper.pio -- hardware-timed STEP pulse generator for the A4988 driver.
+;
+; Matches node.c's CYCLES_PER_PULSE = 35 (2 + 32 + 1):
+;   - Push (n - 1) to the TX FIFO to emit exactly n rising edges on STEP.
+;   - Loop counter X holds remaining pulses; node.c reads X on mid-move halts
+;     to preserve position tracking accurate to +/-1 step.
+;   - Raises PIO IRQ 0 when all n pulses have finished.
+
+.program stepper
+
+.wrap_target
+    pull block              ; wait for (n - 1) pulse count from CPU
+    mov x, osr              ; load loop counter X = n - 1
+pulse_loop:
+    set pins, 1 [1]         ; STEP high: 2 cycles (at 20 kHz => ~2.86 us > 1 us A4988 min)
+    set pins, 0 [31]        ; STEP low:  32 cycles
+    jmp x-- pulse_loop      ; 1 cycle => 2 + 32 + 1 = 35 cycles per pulse
+    irq 0                   ; notify CPU that the move completed
+.wrap
+
+% c-sdk {
+#include "hardware/pio.h"
+
+static inline void stepper_program_init(PIO pio, uint sm, uint offset, uint pin) {
+    pio_gpio_init(pio, pin);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin, 1, true);
+
+    pio_sm_config c = stepper_program_get_default_config(offset);
+    sm_config_set_set_pins(&c, pin, 1);
+
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_exec(pio, sm, pio_encode_set(pio_pins, 0));   // start with STEP low
+    pio_sm_set_enabled(pio, sm, true);
+}
+%}
