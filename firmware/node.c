@@ -16,15 +16,21 @@
 #define NODE_ID 1
 #endif
 
-// ---- Pins -------------------------------------------------------------------
-// CAN RX/TX are GP8/GP9 (see can_bus.h).
-// The A4988's RESET and SLEEP pins are tied high in hardware.
-#define PIN_STEP  2     // driven by the PIO state machine
-#define PIN_DIR   3
-#define PIN_EN    4     // A4988 ENABLE is active low
-#define PIN_MS1   5
-#define PIN_MS2   6
-#define PIN_MS3   7
+// ---- Pins (Rev 1 PCB — RobotArm.SchDoc) -------------------------------------
+// CAN RX/TX are GP5/GP10 (configure matching pins in can_bus.h).
+#define PIN_I2C_SDA  2     // AS5600 magnetic encoder I2C SDA
+#define PIN_I2C_SCL  3     // AS5600 magnetic encoder I2C SCL
+#define PIN_CAN_RX   5     // SN65HVD234 CANRX (used by can2040 on PIO0)
+#define PIN_CAN_TX   10    // SN65HVD234 CANTX (used by can2040 on PIO0)
+
+#define PIN_DIR      16    // A4988 DIR
+#define PIN_STEP     17    // A4988 STEP (driven by PIO1 state machine)
+#define PIN_SLEEP    18    // A4988 SLEEP (active low; pull high to stay awake)
+#define PIN_RESET    22    // A4988 RESET (active low; pull high to operate)
+#define PIN_MS3      23    // A4988 MS3
+#define PIN_MS2      24    // A4988 MS2
+#define PIN_MS1      25    // A4988 MS1
+#define PIN_EN       29    // A4988 ENABLE (active low)
 
 // ---- Settings ---------------------------------------------------------------
 #define STEP_PIO          pio1   // pio0 belongs to can2040
@@ -296,18 +302,20 @@ int main(void)
 {
     stdio_init_all();
 
-    const uint out_pins[] = { PIN_DIR, PIN_EN, PIN_MS1, PIN_MS2, PIN_MS3 };
+    const uint out_pins[] = {
+        PIN_DIR, PIN_EN, PIN_RESET, PIN_SLEEP, PIN_MS1, PIN_MS2, PIN_MS3
+    };
     for (unsigned i = 0; i < sizeof out_pins / sizeof out_pins[0]; i++) {
         gpio_init(out_pins[i]);
         gpio_set_dir(out_pins[i], GPIO_OUT);
     }
+    gpio_put(PIN_RESET, 1);           // release A4988 active-low RESET
+    gpio_put(PIN_SLEEP, 1);           // keep A4988 active-low SLEEP awake
     driver_enable(false);             // start with the driver off
     set_microstep(16);
 
-#ifdef PICO_DEFAULT_LED_PIN
-    gpio_init(PICO_DEFAULT_LED_PIN);
-    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
-#endif
+    // Note: PICO_DEFAULT_LED_PIN (GPIO25) is wired to A4988 MS1 on the Rev 1 PCB,
+    // so do not toggle it as a heartbeat LED.
 
     stepper_init();
     can_bus_init();
@@ -326,9 +334,6 @@ int main(void)
         if (time_reached(next_heartbeat)) {
             next_heartbeat = delayed_by_ms(next_heartbeat, HEARTBEAT_MS);
             send_status();
-#ifdef PICO_DEFAULT_LED_PIN
-            gpio_xor_mask(1u << PICO_DEFAULT_LED_PIN);
-#endif
         }
     }
 }
