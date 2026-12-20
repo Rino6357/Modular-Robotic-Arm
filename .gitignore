@@ -1,0 +1,15 @@
+# Build artifacts
+build/
+*.o
+*.elf
+*.uf2
+*.bin
+*.hex
+*.map
+*.dis
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
