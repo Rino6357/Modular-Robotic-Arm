@@ -1,0 +1,29 @@
+Line #,Name,Description,Designator,Quantity,Manufacturer 1,Manufacturer Part Number 1,Manufacturer Lifecycle 1,Supplier 1,Supplier Part Number 1,Supplier Unit Price 1,Supplier Subtotal 1
+,Capacitor 10 uF +/- 10% 16 V 0805,"Chip Capacitor, 10 uF, +/- 10%, 16 V, 0805 (2012 Metric)","C1, C4, C17",3,Yageo Group,C0805C106K4PACTU,Volume Production,Conrad,3523498,0.16386999999999999,0.49162
+,GRM1555C1H150JA01D,"Multilayer Ceramic Capacitor, GRM Series, 15 pF, - 5%, C0G / NP0, 50 V, 0402 [1005 Metric]","C2, C3",2,Murata,GRM1555C1H150JA01D,Not Recommended for New Design,DigiKey,490-5888-6-ND,0.1,0.2
+,Capacitor 100nF +/-20% 50V 0402,"Chip Capacitor, 100nF +/-20%, 50V, 0402, Thickness 0.6 mm","C5, C6, C7, C9, C11, C12, C13, C14, C15, C16, C20, C22, C23, C24",14,Yageo,CC0402KRX7R9BB104,Volume Production,Arrow Electronics,CC0402KRX7R9BB104,3.2000000000000002E-3,4.48E-2
+,CC0603KRX7R8BB105,"Chip Capacitor, 1 uF, +/- 10%, 16 V, 0603 (1608 Metric)","C8, C10",2,Kyocera / AVX,0603YC105KAT2A,Volume Production,DigiKey,478-KGM15BR71C105KTDKR-ND,0.21,0.42
+,Capacitor 220nF +/-20% 10V 0402,"Chip Capacitor, 220nF +/-20%, 10V, 0402, Thickness 0.6 mm","C18, C19",2,Yageo,CC0402KRX5R6BB224,Volume Production,Arrow Electronics,CC0402KRX5R6BB224,4.8000000000000001E-2,9.6000000000000002E-2
+,ECA-2AM101,"Aluminum Electrolytic Capacitor, 100 uF, +/- 20%, 100 V, -40 to 85 degC, 2-Pin THD, RoHS, Bulk",C21,1,Panasonic,ECA-2AM101,Volume Production,Mouser,667-ECA-2AM101,0.79,0.79
+,MBR0520LT1G,"Schottky Power Rectifier, 20 V, 5.5 A, -65 to 125 degC, 2-Pin SMD, RoHS, Tape and Reel","D1, D2",2,ON Semiconductor,MBR0520LT1G,Volume Production,Arrow Electronics,MBR0520LT1G,0.31519999999999998,0.63039999999999996
+,1981568-1,"MICRO USB Connector, 2.0 TYPE B, RCPT, SMT; U; Connector Type: Micro Type B; Standard: USB 2.0;",J1,1,TE Connectivity,1981568-1,Volume Production,Arrow Electronics,1981568-1,0.87480000000000002,0.87480000000000002
+,PTS647SM38SMTR2 LFS,Switch Tactile N.O. SPST Round Button Gull Wing 0.05A 12VDC 100000Cycles 1.77N SMD T/R,"J2, J3",2,C&K Components,PTS647SM38SMTR2 LFS,Volume Production,Mouser,611-PTS647SM38SMTR2L,0.31,0.62
+,Stepper Output,"Board Connector, 4 Contact(s), 1 Row(s), Male, Straight, Solder Terminal",J4,1,JST,B4B-XH-A-G,Obsolete,,,,
+,CAN Output,Connector Wire to Board Header 4 Position 3mm Solder Straight Thru-Hole Tray,J5,1,Molex,43650-0415,Volume Production,Conrad,2448763,0.44791999999999998,0.44791999999999998
+,XT60PW-M,"DC Power Connector, Plug, Receptacle, 60A Gold Yellow PCB TH",J6,1,Amass,XT60PW-M,,,,,
+,Resistor 1K +/-5 % 0402 63 mW,"Chip Resistor, 1 kOhms, +/-5 %, 63 mW, -55 to 155 degC, 0402",R1,1,Vishay Dale,CRCW04021K00JNED,Volume Production,Arrow Electronics,CRCW04021K00JNED,1.9E-3,1.9E-3
+,Resistor 10k +/-1% 0402 63 mW,"Chip Resistor, 10 KOhm, +/- 1%, 63 mW, -55 to 155 degC, 0402 (1005 Metric)","R2, R9, R10, R12, R13, R15",6,Yageo,RC0402FR-0710KL,Volume Production,Mouser,603-RC0402FR-0710KL,1.0999999999999999E-2,0.11
+,0603WAF274JT5E,100mW Thick Film Resistors 75V ±100ppm/℃ ±1% 27.4Ω 0603 Chip Resistor - Surface Mount ROHS,"R3, R4",2,Uniroyal,0603WAF274JT5E,Volume Production,,,,
+,CRCW04021K00FKED,"Fixed Resistor, Metal Glaze/Thick Film, 0.063W, 1000ohm, 50V, 1% +/-Tol, Surface Mount, 0402",R5,1,Vishay,CRCW04021K00FKED,Volume Production,RS (Formerly Allied Electronics),70202326,0.02,0.06
+,PE0603FRF070R05L,100mW Thin Film Resistor ±100ppm/℃ ±1% 50mΩ 0603 Chip Resistor - Surface Mount ROHS,"R6, R7",2,Yageo Group,PE0603FRF070R05L,Volume Production,Mouser,603-PE0603FRF070R05L,0.5,1
+,RC0402FR-075KL,62.5mW Thick Film Resistors 50V ±100ppm/℃ ±1% 5kΩ 0402 Chip Resistor - Surface Mount ROHS,R8,1,Yageo Group,RC0402FR-075KL,Volume Production,DigiKey,13-RC0402FR-075KLDKR-ND,0.1,0.1
+,0402WGJ0302TCE,62.5mW Thick Film Resistors 50V ±100ppm/℃ ±5% 3kΩ 0402 Chip Resistor - Surface Mount ROHS,R11,1,Uniroyal,0402WGJ0302TCE,Volume Production,,,,
+,0603WAF1200T5E,Res Thick Film 0603 120 Ohm 1% 0.1W(1/10W) ±100ppm/C Pad SMD T/R,R14,1,Royal Ohm,0603WAF1200T5E,Volume Production,Mouser,303-0603WAF1200T5E,1E-3,10
+,Resistor 4K7  +/-1 % 0402 63 mW,"Chip Resistor, 4,7 kOhms, +/-1 %, 63 mW, -55 to 155 degC, 0402","R16, R17",2,,,,,,,
+,NCP1117LPST33T3G,NCP1117LP Series 1 A 3.3 V Fixed Output LDO Positive Voltage Regulator -SOT-223,U1,1,onsemi,NCP1117LPST33T3G,Volume Production,Arrow Electronics,NCP1117LPST33T3G,0.36930000000000002,0.36930000000000002
+,W25Q128JVSIQ,Integrated Circuit,U2,1,,,,,,,
+,RP2040,Connector,U3,1,,,,,,,
+,A4988SETTR-T,"DMOS Microstepping Driver with Translator and Overcurrent Protection, 3 to 5.5 V, -20 to 85 degC, 28-Pin QFN (ET), RoHS, Tape and Reel",U4,1,Allegro MicroSystems,A4988SETTR-T,Volume Production,DigiKey,620-1343-6-ND,3.76,3.76
+,SN65HVD234DR,"3.3V CAN Transceiver with Sleep Mode, 6 mA, -40 to 125 degC, 8-pin SOIC (D), Green (RoHS & no Sb/Br)",U5,1,Texas Instruments (TI),SN65HVD234DR,Volume Production,DigiKey,296-27991-6-ND,3.98,3.98
+,AS5600-ASOT,Rotational Type Position Sensor 3V to 3.6V/4.5V to 5.5V 8-Pin SOIC T/R,U6,1,,,,,,,
+,ABM8-272-T3,Crystal or Oscillator,X1,1,,,,,,,

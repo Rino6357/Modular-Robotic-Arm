@@ -1,0 +1,23 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: RobotArm.PcbDoc   12/19/2026  10:28:08 PM
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : RobotArm-RoundHoles.TXT
+ASCII SlotHoles File : RobotArm-SlotHoles.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.2mm (8mil)                                              Round             9         PTH        10.16mm (0.40inch)
+T2      0.254mm (10mil)                                           Round             56        PTH        252.67mm (9.95inch)
+T3      0.3mm (12mil)                                             Round             2         PTH        8.39mm (0.33inch)
+T4      0.8mm (31mil)                                             Slot              2         PTH        29.24mm (1.15inch)
+T5      0.9mm (35mil)                                             Round             2         PTH        5.00mm (0.20inch)
+T6      0.914mm (36mil)                                           Round             4         PTH        7.50mm (0.30inch)
+T7      1.2mm (47mil)                                             Round             4         PTH        9.00mm (0.35inch)
+T8      2.9mm (114mil)                                            Round             2         PTH        7.20mm (0.28inch)
+T9      1.35mm (53mil)                                            Round             2         NPTH       15.00mm (0.59inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              83
+
+Total Processing Time (hh:mm:ss) : 00:00:01

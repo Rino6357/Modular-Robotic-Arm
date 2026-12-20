@@ -75,14 +75,23 @@ For coordinated 6-axis motion, the host pre-loads each joint with a `MOVE` comma
 ```
 Modular-Robotic-Arm/
 ├── firmware/
-│   ├── can_protocol.h              # Shared 11-bit CAN ID & packet definitions
-│   └── node.c                      # RP2040 dual-PIO joint controller firmware
+│   ├── can_protocol.h                  # Shared 11-bit CAN ID & packet definitions
+│   └── node.c                          # RP2040 dual-PIO joint controller firmware
 ├── hardware/
-│   └── Robot_Arm.pdf               # Full Altium schematic & PCB fabrication sheet
+│   ├── Robot_Arm.pdf                   # Full Altium schematic & PCB fabrication sheet
+│   ├── fabrication/
+│   │   └── gerbers/                    # RS-274X Gerber layers & NC drill files
+│   ├── assembly/
+│   │   ├── BOM_RobotArm.csv            # Bill of Materials (GitHub-viewable CSV)
+│   │   ├── BOM_RobotArm.xlsx           # Bill of Materials (Altium Excel export)
+│   │   └── Pick_Place_RobotArm.csv     # SMT Pick & Place coordinates
+│   └── reports/
+│       ├── Design_Rule_Check_RobotArm.drc   # Altium DRC report (0 violations)
+│       └── Design_Rule_Check_RobotArm.html  # Formatted Altium DRC report
 └── docs/
     └── images/
-        ├── 3DTopView.png           # 3D PCB render — top component side
-        ├── 3DBottomView.png        # 3D PCB render — bottom coaxial AS5600 side
-        ├── TopViewRobotArmPCB.png  # 2D copper & silkscreen layout
-        └── Schematic.png           # High-resolution schematic view
+        ├── 3DTopView.png               # 3D PCB render — top component side
+        ├── 3DBottomView.png            # 3D PCB render — bottom coaxial AS5600 side
+        ├── TopViewRobotArmPCB.png      # 2D copper & silkscreen layout
+        └── Schematic.png               # High-resolution schematic view
 ```
