@@ -2,8 +2,6 @@
 
 A 6-degree-of-freedom (6-DOF) robotic arm designed around a **distributed, modular electrical architecture**. Rather than routing six heavy bundles of motor and sensor cables from a central control box through every moving joint, each joint carries its own **identical custom circular PCB** that handles motor driving, angle sensing, and network communication locally—linking all six joints over a single daisy-chained **CAN bus** and **12 V power rail**.
 
-I designed the electrical architecture, custom Altium PCB, and RP2040 embedded firmware; mechanical modeling is being completed in collaboration with a Mechanical Engineering partner, with the finalized PCB revision ready for fabrication.
-
 ---
 
 ## System Architecture
